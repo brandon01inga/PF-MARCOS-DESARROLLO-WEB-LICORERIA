@@ -1,0 +1,338 @@
+<!-- src/main/resources/templates/superAdmin/gestion-categorias.html -->
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <th:block
+      th:replace="fragments/superadmin-layout :: head('Gestión de Categorías')"
+    ></th:block>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div th:replace="fragments/navbar :: navbar"></div>
+
+    <div class="container-fluid mt-4">
+      <div class="row">
+        <!-- Sidebar -->
+        <th:block
+          th:replace="fragments/superadmin-layout :: sidebar('categorias')"
+        ></th:block>
+
+        <!-- Main Content -->
+        <main class="col-md-9 col-lg-10">
+          <!-- Header -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2><i class="bi bi-tags me-2"></i>Gestión de Categorías</h2>
+              <p class="text-muted mb-0">
+                Administra las categorías de productos de tu tienda
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="abrirModalAgregar()">
+              <i class="bi bi-plus-circle"></i> Nueva Categoría
+            </button>
+          </div>
+
+          <!-- Mensajes -->
+          <div th:replace="fragments/messages :: flash-messages"></div>
+
+          <!-- Tarjetas de Categorías -->
+          <div class="row">
+            <div
+              th:each="categoria : ${categorias}"
+              class="col-md-6 col-lg-4 mb-4"
+            >
+              <div
+                class="card h-100 shadow-sm"
+                style="transition: transform 0.2s"
+              >
+                <div th:if="${categoria.imagen}" class="text-center p-3">
+                  <img
+                    th:src="@{${categoria.imagen}}"
+                    th:alt="${categoria.nombre}"
+                    class="categoria-img rounded"
+                    onerror="this.src='/img/placeholder.jpg'"
+                  />
+                </div>
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-3"
+                  >
+                    <h5 class="card-title" th:text="${categoria.nombre}"></h5>
+                    <span
+                      th:class="${categoria.activa ? 'badge bg-success' : 'badge bg-secondary'}"
+                      th:text="${categoria.activa ? 'Activa' : 'Inactiva'}"
+                    >
+                    </span>
+                  </div>
+
+                  <p
+                    class="card-text text-muted small"
+                    th:text="${categoria.descripcion} ?: 'Sin descripción'"
+                  ></p>
+
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <small class="text-muted">
+                      <i class="bi bi-box"></i>
+                      <span th:text="${categoria.cantidadProductos}"></span>
+                      productos
+                    </small>
+                    <div class="btn-group btn-group-sm">
+                      <button
+                        class="btn btn-outline-warning btn-editar-categoria"
+                        th:data-id="${categoria.id}"
+                        title="Editar categoría"
+                      >
+                        <i class="bi bi-pencil"></i>
+                      </button>
+                      <button
+                        class="btn btn-outline-secondary btn-toggle-activa"
+                        th:data-id="${categoria.id}"
+                        th:title="${categoria.activa ? 'Desactivar' : 'Activar'}"
+                      >
+                        <i
+                          th:class="${categoria.activa ? 'bi bi-eye-slash' : 'bi bi-eye'}"
+                        ></i>
+                      </button>
+                      <button
+                        class="btn btn-outline-danger btn-eliminar-categoria"
+                        th:data-id="${categoria.id}"
+                        th:data-nombre="${categoria.nombre}"
+                        th:disabled="${categoria.cantidadProductos > 0}"
+                        title="Eliminar categoría"
+                      >
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div th:if="${categoria.cantidadProductos > 0}" class="mt-2">
+                    <small class="text-warning">
+                      <i class="bi bi-exclamation-triangle"></i>
+                      No se puede eliminar (tiene productos)
+                    </small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mensaje si no hay categorías -->
+          <div th:if="${categorias.isEmpty()}" class="text-center py-5">
+            <i class="bi bi-tags display-1 text-muted"></i>
+            <h4 class="text-muted mt-3">No hay categorías registradas</h4>
+            <p class="text-muted">Comienza agregando tu primera categoría</p>
+            <button class="btn btn-primary" onclick="abrirModalAgregar()">
+              <i class="bi bi-plus-circle"></i> Agregar Primera Categoría
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal para Agregar/Editar Categoría -->
+    <div class="modal fade" id="modalCategoria" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTitulo">Nueva Categoría</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form
+            id="formCategoria"
+            th:action="@{/admin/categorias/guardar}"
+            method="post"
+          >
+            <div class="modal-body">
+              <input type="hidden" id="categoriaId" name="id" value="0" />
+
+              <div class="mb-3">
+                <th:block
+                  th:replace="fragments/form-elements :: input('nombre', 'Nombre de la Categoría *', 'text', '', true, null)"
+                ></th:block>
+              </div>
+
+              <div class="mb-3">
+                <th:block
+                  th:replace="fragments/form-elements :: textarea('descripcion', 'Descripción', 'Describe esta categoría...', 3, false, null)"
+                ></th:block>
+              </div>
+
+              <div class="mb-3">
+                <label for="imagen" class="form-label">Imagen (URL)</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="imagen"
+                  name="imagen"
+                  placeholder="Ej: /img/categorias/whisky.jpg"
+                />
+                <div class="form-text">
+                  Puedes usar una URL de imagen o una ruta local como
+                  /img/categorias/nombre.jpg
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                <i class="bi bi-x-circle"></i> Cancelar
+              </button>
+              <button type="submit" class="btn btn-primary" id="btnGuardar">
+                <i class="bi bi-check-circle"></i> Guardar Categoría
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <th:block th:replace="fragments/superadmin-layout :: scripts"></th:block>
+
+    <script>
+      let modalCategoria = null;
+      let esEditando = false;
+
+      document.addEventListener("DOMContentLoaded", function () {
+        modalCategoria = new bootstrap.Modal(
+          document.getElementById("modalCategoria")
+        );
+
+        document.addEventListener("click", function (e) {
+          if (e.target.closest(".btn-editar-categoria")) {
+            const button = e.target.closest(".btn-editar-categoria");
+            editarCategoria(button.getAttribute("data-id"));
+          }
+
+          if (e.target.closest(".btn-toggle-activa")) {
+            const button = e.target.closest(".btn-toggle-activa");
+            toggleActiva(button.getAttribute("data-id"));
+          }
+
+          if (e.target.closest(".btn-eliminar-categoria")) {
+            const button = e.target.closest(".btn-eliminar-categoria");
+            eliminarCategoria(
+              button.getAttribute("data-id"),
+              button.getAttribute("data-nombre")
+            );
+          }
+        });
+      });
+
+      function abrirModalAgregar() {
+        esEditando = false;
+        document.getElementById("modalTitulo").textContent = "Nueva Categoría";
+        document.getElementById("categoriaId").value = "0";
+        document.getElementById("nombre").value = "";
+        document.getElementById("descripcion").value = "";
+        document.getElementById("imagen").value = "";
+        document.getElementById("btnGuardar").innerHTML =
+          '<i class="bi bi-check-circle"></i> Guardar Categoría';
+        modalCategoria.show();
+      }
+
+      async function editarCategoria(id) {
+        try {
+          const response = await fetch(`/admin/categorias/${id}`);
+          if (!response.ok) throw new Error("Error al cargar la categoría");
+
+          const categoria = await response.json();
+
+          esEditando = true;
+          document.getElementById(
+            "modalTitulo"
+          ).textContent = `Editar Categoría: ${categoria.nombre}`;
+          document.getElementById("categoriaId").value = categoria.id;
+          document.getElementById("nombre").value = categoria.nombre;
+          document.getElementById("descripcion").value =
+            categoria.descripcion || "";
+          document.getElementById("imagen").value = categoria.imagen || "";
+          document.getElementById("btnGuardar").innerHTML =
+            '<i class="bi bi-check-circle"></i> Actualizar Categoría';
+
+          modalCategoria.show();
+        } catch (error) {
+          Swal.fire(
+            "Error",
+            "No se pudo cargar los datos de la categoría",
+            "error"
+          );
+        }
+      }
+
+      function toggleActiva(id) {
+        Swal.fire({
+          title: "¿Cambiar estado?",
+          text: "¿Estás seguro de cambiar el estado de esta categoría?",
+          icon: "question",
+          showCancelButton: true,
+          confirmButtonText: "Sí, cambiar",
+          cancelButtonText: "Cancelar",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            fetch(`/admin/categorias/toggle-activa/${id}`, { method: "POST" })
+              .then(() => window.location.reload())
+              .catch(() =>
+                Swal.fire("Error", "No se pudo cambiar el estado", "error")
+              );
+          }
+        });
+      }
+
+      function eliminarCategoria(id, nombre) {
+        Swal.fire({
+          title: "¿Eliminar categoría?",
+          text: `¿Estás seguro de eliminar "${nombre}"? Esta acción no se puede deshacer.`,
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#d33",
+          confirmButtonText: "Sí, eliminar",
+          cancelButtonText: "Cancelar",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            fetch(`/admin/categorias/eliminar/${id}`, { method: "POST" })
+              .then(() => window.location.reload())
+              .catch(() =>
+                Swal.fire("Error", "No se pudo eliminar la categoría", "error")
+              );
+          }
+        });
+      }
+
+      let formularioEnviado = false;
+      document
+        .getElementById("formCategoria")
+        .addEventListener("submit", function (e) {
+          if (formularioEnviado) {
+            e.preventDefault();
+            return;
+          }
+
+          const nombre = document.getElementById("nombre").value.trim();
+          if (!nombre) {
+            e.preventDefault();
+            Swal.fire(
+              "Campo requerido",
+              "El nombre de la categoría es obligatorio",
+              "warning"
+            );
+            return;
+          }
+
+          formularioEnviado = true;
+          document.getElementById("btnGuardar").disabled = true;
+          document.getElementById("btnGuardar").innerHTML =
+            '<i class="bi bi-hourglass-split"></i> Guardando...';
+        });
+    </script>
+  </body>
+</html>

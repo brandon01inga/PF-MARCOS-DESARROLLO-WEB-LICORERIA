@@ -1,0 +1,454 @@
+<!-- src/main/resources/templates/superAdmin/gestion-productos.html -->
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <th:block
+      th:replace="fragments/superadmin-layout :: head('Gestión de Productos')"
+    ></th:block>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <div th:replace="fragments/navbar :: navbar"></div>
+
+    <div class="container-fluid mt-4">
+      <div class="row">
+        <!-- Sidebar -->
+        <th:block
+          th:replace="fragments/superadmin-layout :: sidebar('productos')"
+        ></th:block>
+
+        <!-- Main Content -->
+        <main class="col-md-9 col-lg-10">
+          <!-- Header -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2><i class="bi bi-box me-2"></i>Gestión de Productos</h2>
+              <p class="text-muted mb-0">
+                Administra el inventario de productos de tu tienda
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="abrirModalAgregar()">
+              <i class="bi bi-plus-circle"></i> Agregar Producto
+            </button>
+          </div>
+
+          <!-- Mensajes -->
+          <div th:replace="fragments/messages :: flash-messages"></div>
+
+          <!-- Tabla de Productos -->
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                  <thead class="table-dark">
+                    <tr>
+                      <th>ID</th>
+                      <th>Imagen</th>
+                      <th>Nombre</th>
+                      <th>Categoría</th>
+                      <th>Precio</th>
+                      <th>Stock</th>
+                      <th>Disponible</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr th:each="producto : ${productos}">
+                      <td th:text="${producto.id}"></td>
+                      <td>
+                        <img
+                          th:src="@{${producto.imagen != null ? producto.imagen : '/img/placeholder.jpg'}}"
+                          alt="Imagen producto"
+                          class="img-thumbnail"
+                          width="60"
+                          height="60"
+                          onerror="this.src='/img/placeholder.jpg';"
+                        />
+                      </td>
+                      <td th:text="${producto.nombre}"></td>
+                      <td>
+                        <span
+                          class="badge bg-secondary"
+                          th:if="${producto.categoria != null}"
+                          th:text="${producto.categoria.nombre}"
+                        ></span>
+                        <span
+                          class="badge bg-warning"
+                          th:unless="${producto.categoria != null}"
+                          >Sin Categoría</span
+                        >
+                      </td>
+                      <td>
+                        <strong
+                          >S/
+                          <span
+                            th:text="${#numbers.formatDecimal(producto.precio, 1, 2)}"
+                          ></span
+                        ></strong>
+                      </td>
+                      <td>
+                        <span
+                          th:class="${producto.stock > 10 ? 'badge bg-success' : (producto.stock > 0 ? 'badge bg-warning' : 'badge bg-danger')}"
+                          th:text="${producto.stock}"
+                        >
+                        </span>
+                      </td>
+                      <td>
+                        <span
+                          th:if="${producto.disponible}"
+                          class="badge bg-success"
+                        >
+                          <i class="bi bi-check-circle"></i> Sí
+                        </span>
+                        <span
+                          th:unless="${producto.disponible}"
+                          class="badge bg-danger"
+                        >
+                          <i class="bi bi-x-circle"></i> No
+                        </span>
+                      </td>
+                      <td>
+                        <div class="btn-group btn-group-sm">
+                          <button
+                            class="btn btn-outline-warning btn-editar-producto"
+                            th:data-id="${producto.id}"
+                            title="Editar producto"
+                          >
+                            <i class="bi bi-pencil"></i>
+                          </button>
+                          <button
+                            class="btn btn-outline-danger btn-eliminar-producto"
+                            th:data-id="${producto.id}"
+                            th:data-nombre="${producto.nombre}"
+                            title="Eliminar producto"
+                          >
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr
+                      th:if="${productos == null or #lists.isEmpty(productos)}"
+                    >
+                      <td colspan="8" class="text-center text-muted py-4">
+                        <i class="bi bi-box display-4 d-block mb-2"></i>
+                        No hay productos registrados
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal para Agregar/Editar Producto -->
+    <div class="modal fade" id="modalProducto" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTitulo">Agregar Nuevo Producto</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form id="formProducto" method="post" enctype="multipart/form-data">
+            <div class="modal-body">
+              <input type="hidden" id="productoId" name="id" />
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="nombre" class="form-label"
+                    >Nombre del Producto *</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nombre"
+                    name="nombre"
+                    required
+                    placeholder="Ej: Whisky Johnnie Walker"
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="categoriaId" class="form-label"
+                    >Categoría *</label
+                  >
+                  <select
+                    class="form-select"
+                    id="categoriaId"
+                    name="categoriaId"
+                    required
+                  >
+                    <option value="">Seleccionar categoría</option>
+                    <option
+                      th:each="categoria : ${categorias}"
+                      th:value="${categoria.id}"
+                      th:text="${categoria.nombre}"
+                    ></option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="precio" class="form-label">Precio (S/) *</label>
+                  <div class="input-group">
+                    <span class="input-group-text">S/</span>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      class="form-control"
+                      id="precio"
+                      name="precio"
+                      required
+                      placeholder="0.00"
+                    />
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="stock" class="form-label">Stock *</label>
+                  <input
+                    type="number"
+                    min="0"
+                    class="form-control"
+                    id="stock"
+                    name="stock"
+                    required
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="descripcion" class="form-label"
+                  >Descripción del Producto</label
+                >
+                <textarea
+                  class="form-control"
+                  id="descripcion"
+                  name="descripcion"
+                  rows="3"
+                  placeholder="Describe las características del producto..."
+                ></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label for="imagenFile" class="form-label"
+                  >Imagen del Producto</label
+                >
+                <input
+                  type="file"
+                  class="form-control"
+                  id="imagenFile"
+                  name="imagenFile"
+                  accept="image/*"
+                />
+                <div class="form-text">
+                  Formatos aceptados: JPG, PNG, WebP (máx. 5MB)
+                </div>
+                <div id="imagenPreview" class="mt-2 text-center d-none">
+                  <img
+                    id="previewImg"
+                    src="#"
+                    alt="Vista previa"
+                    class="img-thumbnail"
+                    style="max-height: 150px"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                <i class="bi bi-x-circle"></i> Cancelar
+              </button>
+              <button type="submit" class="btn btn-primary" id="btnGuardar">
+                <i class="bi bi-check-circle"></i> Guardar Producto
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <th:block th:replace="fragments/superadmin-layout :: scripts"></th:block>
+
+    <script>
+      let modalProducto = null;
+      let esEditando = false;
+
+      document.addEventListener("DOMContentLoaded", function () {
+        modalProducto = new bootstrap.Modal(
+          document.getElementById("modalProducto")
+        );
+
+        // Vista previa de imagen
+        document
+          .getElementById("imagenFile")
+          .addEventListener("change", function (e) {
+            const preview = document.getElementById("imagenPreview");
+            const previewImg = document.getElementById("previewImg");
+
+            if (this.files && this.files[0]) {
+              const reader = new FileReader();
+              reader.onload = function (e) {
+                previewImg.src = e.target.result;
+                preview.classList.remove("d-none");
+              };
+              reader.readAsDataURL(this.files[0]);
+            } else {
+              preview.classList.add("d-none");
+            }
+          });
+
+        // Event delegation para botones dinámicos
+        document.addEventListener("click", function (e) {
+          if (e.target.closest(".btn-editar-producto")) {
+            const button = e.target.closest(".btn-editar-producto");
+            editarProducto(button.getAttribute("data-id"));
+          }
+
+          if (e.target.closest(".btn-eliminar-producto")) {
+            const button = e.target.closest(".btn-eliminar-producto");
+            eliminarProducto(
+              button.getAttribute("data-id"),
+              button.getAttribute("data-nombre")
+            );
+          }
+        });
+      });
+
+      function abrirModalAgregar() {
+        esEditando = false;
+        document.getElementById("modalTitulo").textContent =
+          "Agregar Nuevo Producto";
+        document.getElementById("formProducto").action =
+          "/superAdmin/productos/agregar";
+        document.getElementById("productoId").value = "";
+        document.getElementById("nombre").value = "";
+        document.getElementById("categoriaId").value = "";
+        document.getElementById("precio").value = "";
+        document.getElementById("stock").value = "";
+        document.getElementById("descripcion").value = "";
+        document.getElementById("imagenFile").value = "";
+        document.getElementById("imagenPreview").classList.add("d-none");
+        document.getElementById("btnGuardar").innerHTML =
+          '<i class="bi bi-check-circle"></i> Guardar Producto';
+        modalProducto.show();
+      }
+
+      async function editarProducto(id) {
+        try {
+          const response = await fetch(`/superAdmin/productos/${id}`);
+          if (!response.ok) throw new Error("Error al cargar el producto");
+
+          const producto = await response.json();
+
+          esEditando = true;
+          document.getElementById(
+            "modalTitulo"
+          ).textContent = `Editar Producto: ${producto.nombre}`;
+          document.getElementById("formProducto").action =
+            "/superAdmin/productos/editar";
+          document.getElementById("productoId").value = producto.id;
+          document.getElementById("nombre").value = producto.nombre;
+
+          if (producto.categoria && producto.categoria.id) {
+            document.getElementById("categoriaId").value =
+              producto.categoria.id;
+          }
+
+          document.getElementById("precio").value = producto.precio;
+          document.getElementById("stock").value = producto.stock;
+          document.getElementById("descripcion").value =
+            producto.descripcion || "";
+
+          const imagenPreview = document.getElementById("imagenPreview");
+          const previewImg = document.getElementById("previewImg");
+          if (producto.imagen) {
+            previewImg.src = producto.imagen;
+            imagenPreview.classList.remove("d-none");
+          } else {
+            imagenPreview.classList.add("d-none");
+          }
+
+          document.getElementById("btnGuardar").innerHTML =
+            '<i class="bi bi-check-circle"></i> Actualizar Producto';
+          modalProducto.show();
+        } catch (error) {
+          Swal.fire(
+            "Error",
+            "No se pudo cargar los datos del producto",
+            "error"
+          );
+        }
+      }
+
+      function eliminarProducto(id, nombre) {
+        Swal.fire({
+          title: "¿Eliminar producto?",
+          text: `¿Estás seguro de eliminar "${nombre}"? Esta acción no se puede deshacer.`,
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#d33",
+          confirmButtonText: "Sí, eliminar",
+          cancelButtonText: "Cancelar",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = `/superAdmin/productos/eliminar/${id}`;
+          }
+        });
+      }
+
+      let formularioEnviado = false;
+      document
+        .getElementById("formProducto")
+        .addEventListener("submit", function (e) {
+          if (formularioEnviado) {
+            e.preventDefault();
+            return;
+          }
+
+          const nombre = document.getElementById("nombre").value.trim();
+          const categoriaId = document.getElementById("categoriaId").value;
+          const precio = parseFloat(document.getElementById("precio").value);
+          const stock = parseInt(document.getElementById("stock").value);
+
+          if (!nombre || !categoriaId) {
+            e.preventDefault();
+            Swal.fire(
+              "Campos incompletos",
+              "Por favor complete todos los campos obligatorios",
+              "warning"
+            );
+            return;
+          }
+
+          if (precio < 0 || stock < 0) {
+            e.preventDefault();
+            Swal.fire(
+              "Valores inválidos",
+              "El precio y stock no pueden ser negativos",
+              "warning"
+            );
+            return;
+          }
+
+          formularioEnviado = true;
+          document.getElementById("btnGuardar").disabled = true;
+          document.getElementById("btnGuardar").innerHTML =
+            '<i class="bi bi-hourglass-split"></i> Guardando...';
+        });
+    </script>
+  </body>
+</html>

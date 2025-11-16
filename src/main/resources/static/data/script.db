@@ -1,0 +1,172 @@
+-- ========================================
+-- BASE DE DATOS PARA LICORERÍA CON RECLAMACIONES
+-- ========================================
+
+-- ========================================
+-- 1. Tipo de Documento
+-- ========================================
+CREATE TABLE tipo_documento (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(20) UNIQUE NOT NULL CHECK (nombre IN ('DNI','RUC','PASAPORTE','CARNET_EXTRANJERIA'))
+);
+
+-- ========================================
+-- 2. Usuarios
+-- ========================================
+CREATE TABLE usuarios (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    correo VARCHAR(100) UNIQUE NOT NULL,
+    nombres VARCHAR(100) NOT NULL,
+    apellido_paterno VARCHAR(50),
+    apellido_materno VARCHAR(50),
+    direccion1 VARCHAR(200),
+    direccion2 VARCHAR(200),
+    numero INT,
+    genero VARCHAR(10),
+    dni VARCHAR(20) UNIQUE,
+    fecha_nacimiento DATE,
+    tipo_doc_id INT REFERENCES tipo_documento(id)
+);
+
+-- ========================================
+-- 3. Administradores
+-- ========================================
+CREATE TABLE administradores (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    nombres VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    rol VARCHAR(20) NOT NULL CHECK (rol IN ('SUPER_ADMIN','ADMIN','INVENTARIO')),
+    activo BOOLEAN DEFAULT TRUE,
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    ultimo_acceso TIMESTAMP
+);
+
+-- ========================================
+-- 4. Categorías de Productos
+-- ========================================
+CREATE TABLE categorias (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(50) UNIQUE NOT NULL
+);
+
+-- ========================================
+-- 5. Productos
+-- ========================================
+CREATE TABLE productos (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    categoria_id INT REFERENCES categorias(id),
+    precio NUMERIC(10,2) NOT NULL,
+    stock INT DEFAULT 0,
+    disponible BOOLEAN DEFAULT TRUE,
+    imagen VARCHAR(255),
+    descripcion TEXT
+);
+
+-- ========================================
+-- 6. Carritos
+-- ========================================
+CREATE TABLE carritos (
+    id SERIAL PRIMARY KEY,
+    usuario_id INT UNIQUE REFERENCES usuarios(id) ON DELETE CASCADE,
+    subtotal NUMERIC(10,2) DEFAULT 0,
+    igv NUMERIC(10,2) DEFAULT 0,
+    costo_envio NUMERIC(10,2) DEFAULT 0,
+    total NUMERIC(10,2) DEFAULT 0
+);
+
+-- ========================================
+-- 7. Items de Carrito
+-- ========================================
+CREATE TABLE items_carrito (
+    id SERIAL PRIMARY KEY,
+    carrito_id INT REFERENCES carritos(id) ON DELETE CASCADE,
+    producto_id INT REFERENCES productos(id) ON DELETE CASCADE,
+    cantidad INT NOT NULL,
+    subtotal NUMERIC(10,2) NOT NULL,
+    UNIQUE(carrito_id, producto_id)
+);
+
+-- ========================================
+-- 8. Compras
+-- ========================================
+CREATE TABLE compras (
+    id SERIAL PRIMARY KEY,
+    usuario_id INT REFERENCES usuarios(id) ON DELETE SET NULL,
+    fecha_compra TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    subtotal NUMERIC(10,2) NOT NULL,
+    igv NUMERIC(10,2) NOT NULL,
+    total NUMERIC(10,2) NOT NULL,
+    metodo_pago VARCHAR(50),
+    estado VARCHAR(20) DEFAULT 'PENDIENTE' CHECK (estado IN ('PENDIENTE','CONFIRMADA','ENVIADA','ENTREGADA','LISTO_PARA_RECOGER')),
+    direccion_entrega TEXT,
+    numero_seguimiento VARCHAR(50)
+);
+
+-- ========================================
+-- 9. Items de Compra
+-- ========================================
+CREATE TABLE items_compra (
+    id SERIAL PRIMARY KEY,
+    compra_id INT REFERENCES compras(id) ON DELETE CASCADE,
+    producto_id INT REFERENCES productos(id) ON DELETE CASCADE,
+    cantidad INT NOT NULL,
+    subtotal NUMERIC(10,2) NOT NULL,
+    UNIQUE(compra_id, producto_id)
+);
+
+-- ========================================
+-- 10. Reclamaciones
+-- ========================================
+CREATE TABLE reclamaciones (
+    id SERIAL PRIMARY KEY,
+    usuario_id INT REFERENCES usuarios(id) ON DELETE SET NULL, -- opcional si usuario está registrado
+    nombre VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    tipo_doc_id INT REFERENCES tipo_documento(id),
+    numero_doc VARCHAR(20),
+    correo VARCHAR(100) NOT NULL,
+    telefono VARCHAR(15),
+    direccion1 VARCHAR(200) NOT NULL,
+    direccion2 VARCHAR(200),
+    codigo_postal VARCHAR(10),
+    tipo_solicitud VARCHAR(20) NOT NULL CHECK (tipo_solicitud IN ('RECLAMO','QUEJA','SUGERENCIA','CONSULTA')),
+    detalle TEXT NOT NULL,
+    evidencia VARCHAR(255), -- nombre o path del archivo
+    fecha_envio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    estado VARCHAR(20) DEFAULT 'PENDIENTE' CHECK (estado IN ('PENDIENTE','EN_PROCESO','RESPONDIDO','CERRADO'))
+);
+
+-- ========================================
+-- 11. Historial de Reclamaciones
+-- ========================================
+CREATE TABLE reclamaciones_historial (
+    id SERIAL PRIMARY KEY,
+    reclamacion_id INT REFERENCES reclamaciones(id) ON DELETE CASCADE,
+    estado_anterior VARCHAR(20),
+    estado_nuevo VARCHAR(20),
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    comentario TEXT
+);
+
+-- ========================================
+-- ÍNDICES PARA OPTIMIZACIÓN
+-- ========================================
+CREATE INDEX idx_productos_categoria ON productos(categoria_id);
+CREATE INDEX idx_carritos_usuario ON carritos(usuario_id);
+CREATE INDEX idx_items_carrito_carrito ON items_carrito(carrito_id);
+CREATE INDEX idx_items_carrito_producto ON items_carrito(producto_id);
+CREATE INDEX idx_items_compra_compra ON items_compra(compra_id);
+CREATE INDEX idx_items_compra_producto ON items_compra(producto_id);
+CREATE INDEX idx_reclamaciones_usuario ON reclamaciones(usuario_id);
+CREATE INDEX idx_reclamaciones_tipo_doc ON reclamaciones(tipo_doc_id);
+CREATE INDEX idx_reclamaciones_historial_reclamacion ON reclamaciones_historial(reclamacion_id);
+
+-- ========================================
+-- FIN DEL SCRIPT
+-- ========================================

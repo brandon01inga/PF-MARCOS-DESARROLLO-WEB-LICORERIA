@@ -1,0 +1,108 @@
+<!-- src/main/resources/templates/fragments/footer.html -->
+
+<!-- Pie de página principal de la aplicación -->
+<footer class="bg-dark text-white pt-4" th:fragment="footer">
+  <div class="container">
+    <div class="row">
+      <!-- Información de contacto y ubicación de la empresa -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold">El Buen Beber</h5>
+        <p class="mb-2">Tu licorería de confianza desde 2018</p>
+        <address class="mb-0">
+          <i class="bi bi-geo-alt"></i> Catacaos, Piura, PE<br />
+          <i class="bi bi-phone"></i> +51 999 888 777<br />
+          <i class="bi bi-envelope"></i> info@elbuenbeber.com<br />
+          <i class="bi bi-clock"></i> Lunes - Sábado: 9am - 11pm
+        </address>
+      </div>
+
+      <!-- Navegación rápida por la página -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold">Enlaces rápidos</h5>
+        <nav>
+          <ul class="list-unstyled">
+            <li>
+              <a th:href="@{/}" class="text-white text-decoration-none"
+                >Inicio</a
+              >
+            </li>
+            <li>
+              <a th:href="@{/productos}" class="text-white text-decoration-none"
+                >Productos</a
+              >
+            </li>
+            <li>
+              <a href="#ofertas" class="text-white text-decoration-none"
+                >Ofertas</a
+              >
+            </li>
+            <li>
+              <a
+                th:href="@{/sobre-nosotros}"
+                class="text-white text-decoration-none"
+                >Sobre Nosotros</a
+              >
+            </li>
+            <li>
+              <a
+                th:href="@{/libro-reclamaciones}"
+                class="text-white text-decoration-none"
+                >Libro de reclamaciones</a
+              >
+            </li>
+            <li>
+              <a th:href="@{/contacto}" class="text-white text-decoration-none"
+                >Contacto</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Redes sociales y información legal -->
+      <div class="col-md-4 text-md-end text-center">
+        <h5 class="fw-bold">Síguenos en</h5>
+        <div class="mb-3">
+          <a
+            href="https://facebook.com"
+            target="_blank"
+            class="text-white me-3"
+            aria-label="Síguenos en Facebook"
+          >
+            <i class="bi bi-facebook fs-4"></i>
+          </a>
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            class="text-white me-3"
+            aria-label="Síguenos en Instagram"
+          >
+            <i class="bi bi-instagram fs-4"></i>
+          </a>
+          <a
+            href="https://wa.me/51999888777"
+            target="_blank"
+            class="text-white"
+            aria-label="Contáctanos por WhatsApp"
+          >
+            <i class="bi bi-whatsapp fs-4"></i>
+          </a>
+        </div>
+        <p class="small mb-0">
+          <span class="badge bg-danger">+18</span> Prohibida la venta de alcohol
+          a menores de edad
+        </p>
+      </div>
+    </div>
+
+    <!-- Línea divisoria y derechos de autor -->
+    <hr class="my-3 border-light" />
+    <div class="text-center">
+      <p class="mb-0">
+        &copy;
+        <span th:text="${#dates.year(#dates.createNow())}">2024</span> El Buen
+        Beber. Todos los derechos reservados.
+      </p>
+    </div>
+  </div>
+</footer>

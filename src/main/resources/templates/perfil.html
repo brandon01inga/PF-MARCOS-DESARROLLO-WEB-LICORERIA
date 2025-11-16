@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <div th:replace="~{fragments/layout :: head}"></div>
+    <title>Perfil de Usuario - El Buen Beber</title>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <!-- Mensajes flash -->
+    <div th:replace="~{fragments/messages :: flash-messages}"></div>
+
+    <!-- Contenido principal -->
+    <div class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <!-- Header del perfil -->
+          <div class="d-flex align-items-center mb-4">
+            <div class="me-3">
+              <div
+                class="bg-primary rounded-circle d-flex align-items-center justify-content-center"
+                style="width: 80px; height: 80px"
+              >
+                <i class="bi bi-person-fill text-white fs-3"></i>
+              </div>
+            </div>
+            <div>
+              <h1
+                class="h3 mb-1"
+                th:text="${usuario.nombres + ' ' + usuario.apellidoPaterno}"
+              >
+                Nombre Usuario
+              </h1>
+              <p
+                class="text-muted mb-0"
+                th:text="'Miembro desde ' + ${#temporals.format(usuario.fechaRegistro, 'MMMM yyyy')}"
+              >
+                Miembro desde...
+              </p>
+            </div>
+          </div>
+
+          <div class="card shadow">
+            <div class="card-header bg-dark text-white">
+              <h4 class="mb-0">
+                <i class="bi bi-person-gear me-2"></i>
+                Configuración de Cuenta
+              </h4>
+            </div>
+            <div class="card-body p-4">
+              <form
+                th:action="@{/perfil}"
+                th:object="${usuario}"
+                method="post"
+                class="needs-validation"
+                novalidate
+              >
+                <!-- Información Personal -->
+                <div class="mb-4">
+                  <h5 class="text-primary mb-3">
+                    <i class="bi bi-person me-2"></i>Información Personal
+                  </h5>
+                  <div class="row g-3">
+                    <!-- Nombres -->
+                    <div class="col-md-6">
+                      <div
+                        th:replace="~{fragments/form-elements :: input-icon(
+                        'nombres', 
+                        'Nombres', 
+                        'text', 
+                        'Ingrese sus nombres', 
+                        true, 
+                        ${usuario.nombres}, 
+                        'person'
+                      )}"
+                      ></div>
+                    </div>
+
+                    <!-- Apellido Paterno -->
+                    <div class="col-md-6">
+                      <div
+                        th:replace="~{fragments/form-elements :: input-icon(
+                        'apellidoPaterno', 
+                        'Apellido Paterno', 
+                        'text', 
+                        'Ingrese su apellido paterno', 
+                        true, 
+                        ${usuario.apellidoPaterno}, 
+                        'person'
+                      )}"
+                      ></div>
+                    </div>
+
+                    <!-- Apellido Materno -->
+                    <div class="col-md-6">
+                      <div
+                        th:replace="~{fragments/form-elements :: input-icon(
+                        'apellidoMaterno', 
+                        'Apellido Materno', 
+                        'text', 
+                        'Ingrese su apellido materno', 
+                        true, 
+                        ${usuario.apellidoMaterno}, 
+                        'person'
+                      )}"
+                      ></div>
+                    </div>
+
+                    <!-- Género -->
+                    <div class="col-md-6">
+                      <div
+                        th:replace="~{fragments/form-elements :: select(
+                        'genero', 
+                        'Género', 
+                        ${generos}, 
+                        true, 
+                        ${usuario.genero}
+                      )}"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Información de Contacto -->
+                <div class="mb-4">
+                  <h5 class="text-primary mb-3">
+                    <i class="bi bi-envelope me-2"></i>Información de Contacto
+                  </h5>
+                  <div class="alert alert-info mb-3">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Los datos de teléfono y dirección se utilizan en el carrito
+                    de compras.
+                  </div>
+                  <div class="row g-3">
+                    <!-- Correo -->
+                    <div class="col-md-6">
+                      <div
+                        th:replace="~{fragments/form-elements :: input-icon(
+                        'correo', 
+                        'Correo Electrónico', 
+                        'email', 
+                        'correo@ejemplo.com', 
+                        true, 
+                        ${usuario.correo}, 
+                        'envelope'
+                      )}"
+                      ></div>
+                    </div>
+
+                    <!-- Celular -->
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="numero" class="form-label"
+                          >Número de Teléfono</label
+                        >
+                        <div class="input-group">
+                          <span class="input-group-text">+51</span>
+                          <input
+                            type="tel"
+                            th:field="*{numero}"
+                            class="form-control"
+                            pattern="[9][0-9]{8}"
+                            required
+                            placeholder="999999999"
+                          />
+                        </div>
+                        <div class="form-text">
+                          Ejemplo: 987654321 - Este número se usa en el carrito
+                          de compras
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Direcciones -->
+                <div class="mb-4">
+                  <h5 class="text-primary mb-3">
+                    <i class="bi bi-geo-alt me-2"></i>Información de Dirección
+                  </h5>
+                  <div class="row g-3">
+                    <!-- Dirección Principal -->
+                    <div class="col-12">
+                      <div
+                        th:replace="~{fragments/form-elements :: input-icon(
+                        'direccion1', 
+                        'Dirección Principal', 
+                        'text', 
+                        'Av. Principal 123, Distrito, Ciudad', 
+                        true, 
+                        ${usuario.direccion1}, 
+                        'house'
+                      )}"
+                      ></div>
+                      <div class="form-text">
+                        Esta dirección se utiliza como dirección de entrega en
+                        el carrito de compras
+                      </div>
+                    </div>
+
+                    <!-- Dirección Secundaria -->
+                    <div class="col-12">
+                      <div
+                        th:replace="~{fragments/form-elements :: input-icon(
+                        'direccion2', 
+                        'Dirección Secundaria (Opcional)', 
+                        'text', 
+                        'Departamento, oficina, referencia adicional...', 
+                        false, 
+                        ${usuario.direccion2}, 
+                        'house-add'
+                      )}"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Información de Identificación (Solo lectura) -->
+                <div class="mb-4">
+                  <h5 class="text-primary mb-3">
+                    <i class="bi bi-id-card me-2"></i>Información de
+                    Identificación
+                    <small class="text-muted">(No editable)</small>
+                  </h5>
+                  <div class="row g-3">
+                    <!-- Tipo de Documento -->
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold"
+                        >Tipo de Documento</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control bg-light"
+                        readonly
+                        th:value="${usuario.tipoDoc != null ? usuario.tipoDoc : 'DNI'}"
+                      />
+                    </div>
+
+                    <!-- Número de Documento -->
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold"
+                        >Número de Documento</label
+                      >
+                      <input
+                        type="text"
+                        th:field="*{dni}"
+                        class="form-control bg-light"
+                        readonly
+                      />
+                    </div>
+
+                    <!-- Fecha de Nacimiento -->
+                    <div class="col-md-4">
+                      <label class="form-label fw-semibold"
+                        >Fecha de Nacimiento</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control bg-light"
+                        th:value="${#temporals.format(usuario.fechaNacimiento, 'dd/MM/yyyy')}"
+                        readonly
+                      />
+                    </div>
+                  </div>
+
+                  <div class="alert alert-warning mt-3">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Los datos de identificación no pueden ser modificados por
+                    motivos de seguridad.
+                  </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="d-flex gap-2 pt-4 border-top">
+                  <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-check-circle me-2"></i>Guardar Cambios
+                  </button>
+                  <a th:href="@{/}" class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-x-circle me-2"></i>Cancelar
+                  </a>
+                  <a
+                    th:href="@{/cambiar-password}"
+                    class="btn btn-outline-warning px-4 ms-auto"
+                  >
+                    <i class="bi bi-key me-2"></i>Cambiar Contraseña
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <!-- Scripts -->
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+
+    <!-- Script de validación simplificado -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector(".needs-validation");
+
+        form.addEventListener("submit", function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add("was-validated");
+        });
+      });
+    </script>
+  </body>
+</html>

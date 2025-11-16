@@ -1,0 +1,119 @@
+/*
+  Estilos Generales
+*/
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/*
+  Barra de Navegación (Navbar)
+*/
+.navbar {
+  padding: 1rem 0;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.8rem !important;
+  letter-spacing: 1px;
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+  padding: 0.5rem 1rem;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+/*
+  Sección de Héroe (Versión global)
+*/
+.hero-section {
+  background: linear-gradient(135deg, #4d2424, #1a1a1a);
+  padding: 5rem 0;
+  box-shadow: inset 0 -5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #f5f5f5;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.hero-section .lead {
+  font-size: 1.25rem;
+  color: #cccccc;
+}
+/*
+  Botones principales
+*/
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  border-radius: 50px;
+}
+
+/*
+  Insignias (Badges)
+*/
+.badge {
+  padding: 0.5em 0.8em;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.badge.bg-success {
+  background-color: #28a745 !important;
+}
+
+.badge.bg-danger {
+  background-color: #dc3545 !important;
+}
+
+.card-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* número de líneas que quieres mostrar */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Estilos para mis compras */
+.compra-card {
+  transition: transform 0.2s ease-in-out;
+}
+
+.compra-card:hover {
+  transform: translateY(-2px);
+}
+
+.badge.bg-warning {
+  background-color: #ffc107 !important;
+}
+
+.badge.bg-info {
+  background-color: #0dcaf0 !important;
+}
+
+.badge.bg-primary {
+  background-color: #0d6efd !important;
+}
+
+.badge.bg-success {
+  background-color: #198754 !important;
+}

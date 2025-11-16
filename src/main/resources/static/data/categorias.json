@@ -1,0 +1,64 @@
+[ {
+  "id" : 1,
+  "nombre" : "Whisky",
+  "descripcion" : "Bebidas destiladas de grano",
+  "activa" : true,
+  "imagen" : "/img/logo1.jpg",
+  "cantidadProductos" : 1
+}, {
+  "id" : 2,
+  "nombre" : "Ron",
+  "descripcion" : "Bebidas destiladas de caña de azúcar",
+  "activa" : true,
+  "imagen" : "/img/logo1.jpg",
+  "cantidadProductos" : 1
+}, {
+  "id" : 3,
+  "nombre" : "Vodka",
+  "descripcion" : "Bebida destilada transparente",
+  "activa" : true,
+  "imagen" : "/img/logo1.jpg",
+  "cantidadProductos" : 1
+}, {
+  "id" : 4,
+  "nombre" : "Tequila",
+  "descripcion" : "Bebida mexicana destilada del agave",
+  "activa" : true,
+  "imagen" : "/img/logo1.jpg",
+  "cantidadProductos" : 1
+}, {
+  "id" : 5,
+  "nombre" : "Pisco",
+  "descripcion" : "Bebida peruana y chilena destilada de uva",
+  "activa" : true,
+  "imagen" : "/img/logo1.jpg",
+  "cantidadProductos" : 0
+}, {
+  "id" : 6,
+  "nombre" : "Cerveza",
+  "descripcion" : "Bebida fermentada de cebada",
+  "activa" : true,
+  "imagen" : "/img/logo1.jpg",
+  "cantidadProductos" : 0
+}, {
+  "id" : 7,
+  "nombre" : "Anisado",
+  "descripcion" : "Bebidas con sabor a anís",
+  "activa" : true,
+  "imagen" : "/img/logo1.jpg",
+  "cantidadProductos" : 0
+}, {
+  "id" : 8,
+  "nombre" : "Gin",
+  "descripcion" : "Bebida destilada con bayas de enebro",
+  "activa" : true,
+  "imagen" : "/img/logo1.jpg",
+  "cantidadProductos" : 0
+}, {
+  "id" : 9,
+  "nombre" : "Aperitivo",
+  "descripcion" : "Bebidas para antes de las comidas",
+  "activa" : true,
+  "imagen" : "/img/logo1.jpg",
+  "cantidadProductos" : 0
+} ]

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <div th:replace="~{fragments/layout :: head}"></div>
+    <title>Mis Compras - El Buen Beber</title>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <!-- Contenido principal -->
+    <div class="container my-5">
+      <div class="row">
+        <div class="col-12">
+          <!-- Header -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-bag-check"></i> Mis Compras</h2>
+            <a th:href="@{/}" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left"></i> Volver al Inicio
+            </a>
+          </div>
+
+          <!-- Lista de compras vacía -->
+          <div
+            th:if="${compras == null or #lists.isEmpty(compras)}"
+            class="text-center py-5"
+          >
+            <div class="card shadow">
+              <div class="card-body p-5">
+                <i class="bi bi-bag-x display-1 text-muted mb-3"></i>
+                <h4>No tienes compras realizadas</h4>
+                <p class="text-muted mb-4">
+                  Cuando realices tu primera compra, aparecerá en esta sección.
+                </p>
+                <a th:href="@{/productos}" class="btn btn-primary btn-lg">
+                  <i class="bi bi-box"></i> Explorar Productos
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjetas de compras -->
+          <div
+            th:if="${compras != null and !#lists.isEmpty(compras)}"
+            class="row g-4"
+          >
+            <div th:each="compra : ${compras}" class="col-12">
+              <div class="card compra-card shadow-sm">
+                <div class="card-header bg-light">
+                  <div class="row align-items-center">
+                    <div class="col-md-6">
+                      <h5 class="mb-0">
+                        Compra #<span th:text="${compra.id}">0001</span>
+                      </h5>
+                      <small class="text-muted">
+                        <i class="bi bi-calendar"></i>
+                        <span
+                          th:text="${#temporals.format(compra.fechaCompra, 'dd/MM/yyyy HH:mm')}"
+                        >
+                          01/01/2024 10:30
+                        </span>
+                      </small>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                      <span
+                        th:classappend="'badge ' + 
+                          (compra.estado == 'PENDIENTE' ? 'bg-warning' : 
+                          (compra.estado == 'CONFIRMADA' ? 'bg-info' : 
+                          (compra.estado == 'ENVIADA' ? 'bg-primary' : 'bg-success')))"
+                        class="badge"
+                        th:text="${compra.estado}"
+                      >
+                        PENDIENTE
+                      </span>
+                      <div class="mt-1">
+                        <strong class="h5 text-success">
+                          S/.
+                          <span
+                            th:text="${#numbers.formatDecimal(compra.total, 0, 2)}"
+                            >0.00</span
+                          >
+                        </strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-body">
+                  <div class="row">
+                    <!-- Productos -->
+                    <div class="col-md-6">
+                      <h6>Productos:</h6>
+                      <div
+                        th:each="item : ${compra.items}"
+                        class="d-flex align-items-center mb-2"
+                      >
+                        <img
+                          th:src="${item.producto.imagen}"
+                          th:alt="${item.producto.nombre}"
+                          width="40"
+                          class="rounded me-2"
+                        />
+                        <div class="flex-grow-1">
+                          <div
+                            class="fw-bold"
+                            th:text="${item.producto.nombre}"
+                          ></div>
+                          <small class="text-muted">
+                            Cantidad:
+                            <span th:text="${item.cantidad}">1</span> • S/.
+                            <span
+                              th:text="${#numbers.formatDecimal(item.producto.precio, 0, 2)}"
+                              >0.00</span
+                            >
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Información de envío y pago -->
+                    <div class="col-md-6">
+                      <div class="row">
+                        <div class="col-12 mb-2">
+                          <strong>Método de pago:</strong>
+                          <span th:text="${compra.metodoPago}">Yape</span>
+                        </div>
+                        <div class="col-12 mb-2">
+                          <strong>Dirección de entrega:</strong>
+                          <div
+                            class="text-muted small"
+                            th:text="${compra.direccionEntrega}"
+                          >
+                            Dirección del cliente
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer bg-white">
+                  <div class="row align-items-center">
+                    <div class="col-md-6">
+                      <small class="text-muted">
+                        <strong>Items:</strong>
+                        <span th:text="${compra.items.size()}">0</span> •
+                        <strong>Total:</strong>
+                        S/.
+                        <span
+                          th:text="${#numbers.formatDecimal(compra.total, 0, 2)}"
+                          >0.00</span
+                        >
+                      </small>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                      <button
+                        th:if="${compra.estado == 'PENDIENTE'}"
+                        class="btn btn-warning btn-sm"
+                        disabled
+                      >
+                        <i class="bi bi-clock"></i> Pendiente
+                      </button>
+                      <button
+                        th:if="${compra.estado == 'ENVIADA'}"
+                        class="btn btn-info btn-sm"
+                        disabled
+                      >
+                        <i class="bi bi-truck"></i> En camino
+                      </button>
+                      <button
+                        th:if="${compra.estado == 'ENTREGADA'}"
+                        class="btn btn-success btn-sm"
+                        disabled
+                      >
+                        <i class="bi bi-check-circle"></i> Entregada
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <!-- Scripts -->
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

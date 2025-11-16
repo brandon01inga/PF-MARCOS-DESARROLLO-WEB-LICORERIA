@@ -1,0 +1,65 @@
+[ {
+  "id" : 1,
+  "nombre" : "Jack Daniel's",
+  "categoria" : {
+    "id" : 1,
+    "nombre" : "Whisky",
+    "descripcion" : "Bebidas destiladas de grano",
+    "activa" : true,
+    "imagen" : "/img/logo1.jpg",
+    "cantidadProductos" : 0
+  },
+  "precio" : 120.0,
+  "stock" : 10,
+  "disponible" : true,
+  "imagen" : "/img/productos/JackDaniels.png",
+  "descripcion" : "Whisky americano clásico, sabor suave y distintivo."
+}, {
+  "id" : 2,
+  "nombre" : "Ron Havana Club",
+  "categoria" : {
+    "id" : 2,
+    "nombre" : "Ron",
+    "descripcion" : "Bebidas destiladas de caña de azúcar",
+    "activa" : true,
+    "imagen" : "/img/logo1.jpg",
+    "cantidadProductos" : 0
+  },
+  "precio" : 80.0,
+  "stock" : 5,
+  "disponible" : true,
+  "imagen" : "/img/productos/RonHavanaClub.jpeg",
+  "descripcion" : "Ron cubano auténtico, ideal para cócteles."
+}, {
+  "id" : 3,
+  "nombre" : "Vodka Absolut",
+  "categoria" : {
+    "id" : 3,
+    "nombre" : "Vodka",
+    "descripcion" : "Bebida destilada transparente",
+    "activa" : true,
+    "imagen" : "/img/logo1.jpg",
+    "cantidadProductos" : 1
+  },
+  "precio" : 70.0,
+  "stock" : 0,
+  "disponible" : false,
+  "imagen" : "/img/productos/VodkaAbsolut.png",
+  "descripcion" : "Vodka sueco puro, perfecto para mezclas.rrrrrrrrrrrrrrrrrrrrrrVodka sueco puro, perfecto para mezclas.rrrrrrrrrrrrrrrrrrrrrrVodka sueco puro, perfecto para mezclas.rrrrrrrrrrrrrrrrrrrrrrVodka sueco puro, perfecto para mezclas.rrrrrrrrrrrrrrrrrrrrrrVodka sueco puro, perfecto para mezclas.rrrrrrrrrrrrrrrrrrrrrrVodka sueco puro, perfecto para mezclas.rrrrrrrrrrrrrrrrrrrrrr"
+}, {
+  "id" : 4,
+  "nombre" : "Tequila Don Julio",
+  "categoria" : {
+    "id" : 4,
+    "nombre" : "Tequila",
+    "descripcion" : "Bebida mexicana destilada del agave",
+    "activa" : true,
+    "imagen" : "/img/logo1.jpg",
+    "cantidadProductos" : 0
+  },
+  "precio" : 150.0,
+  "stock" : 10,
+  "disponible" : true,
+  "imagen" : "/img/productos/TequilaDonJulio.png",
+  "descripcion" : "Tequila premium mexicano, sabor suave y elegante."
+} ]

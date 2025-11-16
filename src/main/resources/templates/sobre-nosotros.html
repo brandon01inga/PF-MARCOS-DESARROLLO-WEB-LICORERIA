@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <div
+      th:replace="~{fragments/layout :: head}"
+      th:with="titulo='Sobre Nosotros - El Buen Beber'"
+    ></div>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <!-- Hero Section -->
+    <div
+      th:replace="~{fragments/layout :: hero(
+      'Sobre Nosotros',
+      'Tu licorería de confianza, ofreciendo calidad y tradición en cada botella.',
+      false,
+      ~{:: #vacio}
+    )}"
+    >
+      <div id="vacio"></div>
+    </div>
+
+    <!-- Historia -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="position-relative">
+              <img
+                th:src="@{/img/logo1.jpg}"
+                class="img-fluid rounded-4 shadow-lg"
+                alt="Nuestra historia"
+              />
+              <div
+                class="position-absolute bottom-0 start-0 bg-primary text-white p-3 rounded-top-end"
+              >
+                <strong>Desde 2018</strong>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="ps-lg-4">
+              <h2 class="fw-bold mb-4 text-primary">Nuestra Historia</h2>
+              <p class="text-muted fs-6 mb-3 lh-lg">
+                En <strong class="text-dark">Licorería "El Buen Beber"</strong>
+                iniciamos con la visión de llevar los mejores licores a tu mesa.
+                Con años de experiencia en el sector, hemos seleccionado
+                cuidadosamente whiskies, rones, vodkas y tequilas que
+                representan lo mejor de cada tradición.
+              </p>
+              <p class="text-muted fs-6 mb-4 lh-lg">
+                Creemos en la calidad, la autenticidad y en brindar a nuestros
+                clientes una experiencia única que va más allá de una simple
+                compra.
+              </p>
+              <div class="d-flex align-items-center gap-4">
+                <div class="text-center">
+                  <h3 class="text-primary fw-bold mb-1">6+</h3>
+                  <small class="text-muted">Años de experiencia</small>
+                </div>
+                <div class="text-center">
+                  <h3 class="text-primary fw-bold mb-1">500+</h3>
+                  <small class="text-muted">Clientes satisfechos</small>
+                </div>
+                <div class="text-center">
+                  <h3 class="text-primary fw-bold mb-1">100+</h3>
+                  <small class="text-muted">Productos premium</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="bg-light py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold mb-3">Nuestros Valores</h2>
+          <p class="lead text-muted">
+            Los pilares que guían nuestro compromiso contigo
+          </p>
+        </div>
+        <div class="row g-4">
+          <!-- Calidad -->
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <div
+                  class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                  style="width: 80px; height: 80px"
+                >
+                  <i class="bi bi-star-fill text-white fs-4"></i>
+                </div>
+                <h5 class="fw-bold text-primary mb-3">Calidad</h5>
+                <p class="text-muted">
+                  Seleccionamos solo productos que cumplen con los más altos
+                  estándares de calidad y autenticidad en el mercado.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confianza -->
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <div
+                  class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                  style="width: 80px; height: 80px"
+                >
+                  <i class="bi bi-shield-check text-white fs-4"></i>
+                </div>
+                <h5 class="fw-bold text-success mb-3">Confianza</h5>
+                <p class="text-muted">
+                  Nos esforzamos en ofrecer un servicio transparente y
+                  responsable, construyendo relaciones duraderas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pasión -->
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body text-center p-4">
+                <div
+                  class="bg-warning rounded-circle d-inline-flex align-items-center justify-content-center mb-4"
+                  style="width: 80px; height: 80px"
+                >
+                  <i class="bi bi-lightning-charge-fill text-white fs-4"></i>
+                </div>
+                <h5 class="fw-bold text-warning mb-3">Pasión</h5>
+                <p class="text-muted">
+                  Amamos lo que hacemos y lo transmitimos en cada detalle, desde
+                  la selección hasta la entrega.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Misión y Visión -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-md-6">
+            <div class="card border-dark border-2 h-100">
+              <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="mb-0 fw-bold">
+                  <i class="bi bi-bullseye me-2"></i>Nuestra Misión
+                </h4>
+              </div>
+              <div class="card-body p-4">
+                <p class="text-muted mb-0 lh-lg">
+                  Proporcionar a nuestros clientes los mejores licores y bebidas
+                  premium con un servicio excepcional, garantizando calidad,
+                  variedad y experiencias memorables que celebren los momentos
+                  especiales de la vida.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-dark border-2 h-100">
+              <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="mb-0 fw-bold">
+                  <i class="bi bi-eye me-2"></i>Nuestra Visión
+                </h4>
+              </div>
+              <div class="card-body p-4">
+                <p class="text-muted mb-0 lh-lg">
+                  Ser la licorería de referencia en Catacaos y la región de
+                  Piura, reconocida por nuestra excelencia en productos,
+                  servicio al cliente y contribución al desarrollo de la cultura
+                  gastronómica local.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-secondary text-white">
+      <div class="container text-center">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <h3 class="fw-bold mb-3">¿Quieres conocer más sobre nosotros?</h3>
+            <p class="lead mb-4">
+              Visítanos en nuestra tienda física o contáctanos para una
+              experiencia personalizada.
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+              <a th:href="@{/contacto}" class="btn btn-light btn-lg">
+                <i class="bi bi-geo-alt-fill me-2"></i>Visítanos
+              </a>
+              <a
+                href="https://wa.me/51999888777"
+                target="_blank"
+                class="btn btn-outline-light btn-lg"
+              >
+                <i class="bi bi-whatsapp me-2"></i>WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+    <!-- Scripts -->
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<!-- src/main/resources/templates/error/403.html -->
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+    <title th:text="${titulo} + ' - El Buen Beber'">
+      Acceso Denegado - El Buen Beber
+    </title>
+  </head>
+  <body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <main>
+      <div class="container my-5">
+        <div class="row justify-content-center">
+          <div class="col-md-6">
+            <div class="text-center">
+              <div class="error-icon mb-4">
+                <i class="bi bi-shield-exclamation display-1 text-danger"></i>
+              </div>
+              <h1 class="display-4 text-danger mb-4">403</h1>
+              <h2 class="mb-4" th:text="${titulo}">Acceso Denegado</h2>
+
+              <div class="alert alert-warning" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                <strong>¡Ups!</strong>
+                <span th:text="${mensaje}"
+                  >No tienes permisos para acceder a esta página.</span
+                >
+              </div>
+
+              <p class="text-muted mb-4">
+                Parece que estás intentando acceder a una sección que requiere
+                permisos especiales. Si crees que esto es un error, contacta al
+                administrador del sistema.
+              </p>
+
+              <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a th:href="@{/}" class="btn btn-primary">
+                  <i class="bi bi-house me-2"></i>
+                  Volver al Inicio
+                </a>
+                <a th:href="@{/login}" class="btn btn-outline-secondary">
+                  <i class="bi bi-box-arrow-in-right me-2"></i>
+                  Iniciar Sesión
+                </a>
+                <a th:href="@{/productos}" class="btn btn-success">
+                  <i class="bi bi-shop me-2"></i>
+                  Ver Productos
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Información sobre roles -->
+        <div class="row mt-5">
+          <div class="col-md-8 offset-md-2">
+            <div class="card">
+              <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">
+                  <i class="bi bi-info-circle me-2"></i>
+                  Tipos de Usuario en El Buen Beber
+                </h5>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-4">
+                    <h6 class="text-success">
+                      <i class="bi bi-person-check me-1"></i>
+                      Cliente
+                    </h6>
+                    <ul class="small">
+                      <li>Ver productos</li>
+                      <li>Comprar en línea</li>
+                      <li>Gestionar carrito</li>
+                      <li>Ver perfil personal</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <h6 class="text-warning">
+                      <i class="bi bi-box-seam me-1"></i>
+                      Encargado de Productos
+                    </h6>
+                    <ul class="small">
+                      <li>Gestionar productos</li>
+                      <li>Gestionar categorías</li>
+                      <li>Control de inventario</li>
+                      <li>Acceso panel productos</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <h6 class="text-info">
+                      <i class="bi bi-graph-up me-1"></i>
+                      Encargado de Ventas
+                    </h6>
+                    <ul class="small">
+                      <li>Gestionar ventas</li>
+                      <li>Ver reportes</li>
+                      <li>Gestionar pedidos</li>
+                      <li>Acceso panel ventas</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="row mt-3">
+                  <div class="col-md-6">
+                    <h6 class="text-primary">
+                      <i class="bi bi-gear me-1"></i>
+                      Administrador
+                    </h6>
+                    <ul class="small">
+                      <li>Gestionar usuarios</li>
+                      <li>Asignar roles</li>
+                      <li>Acceso total al sistema</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-6">
+                    <h6 class="text-danger">
+                      <i class="bi bi-shield-check me-1"></i>
+                      Super Admin
+                    </h6>
+                    <ul class="small">
+                      <li>Gestionar roles</li>
+                      <li>Configuración del sistema</li>
+                      <li>Acceso completo</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+    <div th:replace="~{fragments/layout :: scripts}"></div>
+  </body>
+</html>
